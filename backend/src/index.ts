@@ -17,6 +17,11 @@ import {
 
 dotenv.config();
 
+const { JWT_SECRET, COOKIE_SECRET } = process.env;
+if (!JWT_SECRET || !COOKIE_SECRET) {
+  throw new Error('Додай JWT_SECRET і COOKIE_SECRET у backend/.env');
+}
+
 const fastify = Fastify();
 
 // CORS
@@ -27,13 +32,13 @@ fastify.register(fastifyCors, {
 
 // Cookie
 fastify.register(cookie, {
-  secret: process.env.COOKIE_SECRET || 'cookie',
+  secret: COOKIE_SECRET,
   parseOptions: {},
 });
 
 // JWT
 fastify.register(jwt, {
-  secret: process.env.JWT_SECRET || 'secret',
+  secret: JWT_SECRET,
 });
 
 // Тип для request.userIdToken

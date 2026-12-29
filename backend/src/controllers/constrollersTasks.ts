@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { db } from '../db/db';
 import { tasks } from '../db/schema/tasks';
 
@@ -29,7 +29,10 @@ const userTasks = async (userId: string) => {
 
 const doneTasks = async (taskId: number, doneNum: number, userId: number) => {
   try {
-    await db.update(tasks).set({ done: doneNum }).where(eq(tasks.id, taskId));
+    await db
+      .update(tasks)
+      .set({ done: doneNum })
+      .where(and(eq(tasks.id, taskId), eq(tasks.userId, userId)));
     return await db.query.tasks.findMany({
       where: eq(tasks.userId, userId),
     });
